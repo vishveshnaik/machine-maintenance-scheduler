@@ -1,0 +1,18 @@
+task_id,machine_id,task_description,scheduled_date,status,completed_on
+1,1,Replace hydraulic oil,2025-08-15,Completed,2025-08-15
+2,1,General inspection,2025-08-16,Completed,2025-08-16
+3,1,Replace coolant filter,2025-10-16,Scheduled,
+4,1,Lubrication check,2025-11-20,Pending,
+5,2,Inspect safety guards,2025-10-11,Scheduled,
+6,2,Weekly belt alignment,2024-07-30,Completed,2024-07-30
+7,3,Motor temperature check,2025-10-16,Completed,2025-10-16
+8,3,Replace valve seals,2025-10-23,Pending,
+9,4,Pressure test,2025-10-17,In Progress,
+10,4,Inspect generator coils,2024-03-25,Completed,2024-03-25
+11,5,Change oil filter,2024-04-24,Completed,2024-04-24
+12,5,Electrical system check,2025-11-22,Pending,
+13,6,Tool calibration,2025-10-01,Completed,2025-10-01
+14,7,Check weld quality,2025-09-15,Scheduled,
+15,8,Filter replacement,2025-10-05,Needs Maintenance,
+16,9,Spindle alignment,2025-11-01,Scheduled,
+17,10,Hydraulic system inspection,2025-09-30,Completed,2025-09-30

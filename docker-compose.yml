@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  machines-service:
+    build:
+      context: .
+      dockerfile: ./backend/machines_service/Dockerfile
+    container_name: machines-service
+    ports:
+      - "5001:5001"
+    volumes:
+      - machines-db:/app
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - maintenance-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  tasks-service:
+    build:
+      context: .
+      dockerfile: ./backend/tasks_service/Dockerfile
+    container_name: tasks-service
+    ports:
+      - "5002:5002"
+    volumes:
+      - tasks-db:/app
+    environment:
+      - FLASK_ENV=development
+      - MACHINES_SERVICE_URL=http://machines-service:5001
+    networks:
+      - maintenance-network
+    depends_on:
+      - machines-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  gateway:
+    build:
+      context: .
+      dockerfile: ./backend/gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - MACHINES_SERVICE_URL=http://machines-service:5001
+      - TASKS_SERVICE_URL=http://tasks-service:5002
+    networks:
+      - maintenance-network
+    depends_on:
+      - machines-service
+      - tasks-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    container_name: frontend
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    networks:
+      - maintenance-network
+    depends_on:
+      - gateway
+
+volumes:
+  machines-db:
+  tasks-db:
+
+networks:
+  maintenance-network:
+    driver: bridge

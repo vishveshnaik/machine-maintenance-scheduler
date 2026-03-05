@@ -1,0 +1,11 @@
+machine_id,name,location,last_maintenance_date,maintenance_interval_days,status
+1,Press 101,Plant 1 - Section A,2025-01-15,30,Operational
+2,Press 102,Plant 1 - Section A,2024-12-20,30,Needs Maintenance
+3,Conveyor Line 3,Plant 2 - Packaging Area,2025-02-01,45,Operational
+4,Pump X7,Plant 1 - Basement,2025-02-10,60,Under Maintenance
+5,Generator G1,Plant 2 - Power Room,2024-11-25,90,Needs Maintenance
+6,Lathe Machine L5,Plant 1 - Section B,2025-02-15,30,Operational
+7,Welding Robot WR-3,Plant 2 - Assembly Line,2025-01-20,45,Operational
+8,Air Compressor AC-2,Plant 1 - Utility Room,2024-12-10,60,Needs Maintenance
+9,CNC Mill M4,Plant 1 - Section C,2025-02-20,30,Operational
+10,Hydraulic Press HP-1,Plant 2 - Forming Area,2025-02-05,45,Operational
